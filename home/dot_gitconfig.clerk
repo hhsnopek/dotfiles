@@ -1,3 +1,6 @@
 [user]
 	email = henry@clerk.dev
-	signingkey = E2BCA15796515B33
+	signingkey = 486081508B8D9DB6
+
+[core]
+	sshCommand = ssh -i ~/.ssh/clerk.pub -o IdentitiesOnly=yes

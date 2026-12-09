@@ -4,8 +4,9 @@
 Include ~/.orbstack/ssh/config
 
 Host github.com
-  AddKeysToAgent yes
-  IdentityFile ~/.ssh/id_ed25519
+  # The private half is in 1Password; ssh hands the agent this public key to pick it.
+  IdentityFile ~/.ssh/github-personal.pub
+  IdentitiesOnly yes
   StrictHostKeyChecking accept-new
 
 Host router 192.168.1.1
@@ -13,3 +14,11 @@ Host router 192.168.1.1
 
 Host 100.67.55.101 100.68.15.2 dpi 192.168.1.28
   LogLevel ERROR
+
+Host snowoneshome
+  User hs
+
+Host *
+  # Apple's ssh lists ecdh-sha2-nistp256 first; put the post-quantum hybrids ahead of it.
+  KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"

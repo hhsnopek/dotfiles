@@ -11,6 +11,14 @@
 
 [includeIf "gitdir:~/dev/clerk/"]
   path = ~/.gitconfig.clerk
+
+# A Clerk repo cloned outside ~/dev/clerk still signs and pushes as Clerk.
+[includeIf "hasconfig:remote.*.url:git@github.com:clerk/**"]
+  path = ~/.gitconfig.clerk
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/clerk/**"]
+  path = ~/.gitconfig.clerk
+[includeIf "hasconfig:remote.*.url:https://github.com/clerk/**"]
+  path = ~/.gitconfig.clerk
 {{- end }}
 
 [core]
