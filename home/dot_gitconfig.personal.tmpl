@@ -6,3 +6,10 @@
 [commit]
 	gpgsign = false
 {{- end }}
+{{- if stat (joinPath .chezmoi.homeDir ".ssh/github-personal.pub") }}
+
+# The key is picked here, not in ~/.ssh/config, so ~/.gitconfig.clerk can override
+# it: ssh offers 1Password agent keys in the agent's order, whatever IdentityFile says.
+[core]
+	sshCommand = ssh -i ~/.ssh/github-personal.pub -o IdentitiesOnly=yes
+{{- end }}

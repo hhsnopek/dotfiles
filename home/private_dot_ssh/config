@@ -4,9 +4,6 @@
 Include ~/.orbstack/ssh/config
 
 Host github.com
-  # The private half is in 1Password; ssh hands the agent this public key to pick it.
-  IdentityFile ~/.ssh/github-personal.pub
-  IdentitiesOnly yes
   StrictHostKeyChecking accept-new
 
 Host router 192.168.1.1
